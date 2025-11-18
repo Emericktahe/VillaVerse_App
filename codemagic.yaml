@@ -10,13 +10,16 @@ workflows:
       # 1. Installer les dépendances
       - flutter pub get
 
-      # 2. Exécuter les tests (optionnel)
+      # 2. Fix CocoaPods repository issue
+      - cd ios && pod repo remove trunk && pod setup && cd ..
+
+      # 3. Exécuter les tests (optionnel)
       - flutter test
 
-      # 3. Construire un APK Android
+      # 4. Construire un APK Android
       - flutter build apk --release
 
-      # 4. Construire un IPA iOS (nécessite un compte Apple pour signer)
+      # 5. Construire un IPA iOS (nécessite un compte Apple pour signer)
       - flutter build ipa --release
 
     artifacts:
