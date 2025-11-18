@@ -1,0 +1,32 @@
+workflows:
+  flutter-crossplatform-workflow:
+    name: villaverse_app_preview
+
+    environment:
+      flutter: stable
+      xcode: latest
+
+    scripts:
+      # 1. Installer les dépendances
+      - flutter pub get
+
+      # 2. Exécuter les tests (optionnel)
+      - flutter test
+
+      # 3. Construire un APK Android
+      - flutter build apk --release
+
+      # 4. Construire un IPA iOS (nécessite un compte Apple pour signer)
+      - flutter build ipa --release
+
+    artifacts:
+      # APK Android pour App Preview
+      - build/app/outputs/flutter-apk/app-release.apk
+
+      # IPA iOS pour App Preview
+      - build/ios/ipa/*.ipa
+
+    notifications:
+      email:
+        recipients:
+          - emericktahe1@example.com
