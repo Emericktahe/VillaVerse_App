@@ -28,6 +28,11 @@ workflows:
       # IPA iOS pour App Preview
       - build/ios/ipa/*.ipa
 
+    publishing:
+      stellar:
+        # Publication automatique sur Stellar pour les tests
+        app_id: villaverse_preview
+
     notifications:
       email:
         recipients:
